@@ -21,6 +21,7 @@ SHIZEH = "https://shizeh.com"
 
 DL = "https://github.com/shizeh/trame-versions/releases/latest"
 DL_MAC = "https://github.com/shizeh/trame-versions/releases/download/mac/Trame.dmg"
+DL_ANDROID = "https://github.com/shizeh/trame-versions/releases/download/android/Trame.apk"
 STORE_GET = "https://get.microsoft.com/installer/download/9n85tsx3h531?referrer=appbadge"
 STORE_PAGE = "https://apps.microsoft.com/detail/9n85tsx3h531"
 ISSUES = "https://github.com/shizeh/trame-versions/issues/new/choose"
@@ -30,9 +31,9 @@ INSTAGRAM = "https://www.instagram.com/baptisteshizeh/"
 GITHUB = "https://github.com/shizeh"
 
 LANGS = {
-    "fr": {"home": "/", "windows": "/windows/", "mac": "/mac/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
-    "en": {"home": "/en/", "windows": "/en/windows/", "mac": "/en/mac/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
-    "es": {"home": "/es/", "windows": "/es/windows/", "mac": "/es/mac/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
+    "fr": {"home": "/", "windows": "/windows/", "mac": "/mac/", "android": "/android/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
+    "en": {"home": "/en/", "windows": "/en/windows/", "mac": "/en/mac/", "android": "/en/android/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
+    "es": {"home": "/es/", "windows": "/es/windows/", "mac": "/es/mac/", "android": "/es/android/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
 }
 
 T = json.loads((SRC / "texts.json").read_text(encoding="utf-8"))
@@ -232,7 +233,7 @@ def home(lang):
     faq = "".join(f'<details><summary>{q}</summary><div class="faq-a">{a}</div></details>' for q, a in t["faq"])
     steps = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in t["steps"])
     steps = steps.replace("{DL}", DL)
-    faq = faq.replace("{MAC}", L["mac"]).replace("{ISSUES}", ISSUES).replace("{INSTAGRAM}", INSTAGRAM).replace("{STORE}", STORE_PAGE)
+    faq = faq.replace("{MAC}", L["mac"]).replace("{ANDROID}", L["android"]).replace("{ISSUES}", ISSUES).replace("{INSTAGRAM}", INSTAGRAM).replace("{STORE}", STORE_PAGE)
     body = f"""
 <main>
 
@@ -243,6 +244,7 @@ def home(lang):
     <div class="hero-actions">
       <a class="btn" href="{L['windows']}" data-win>{DOWNLOAD_ICON} {t['download_windows']}</a>
       <a class="btn btn-light" href="{L['mac']}" data-mac>{DOWNLOAD_ICON} {t['download_mac']}</a>
+      <a class="btn" href="{L['android']}" data-android hidden>{DOWNLOAD_ICON} {t['download_android']}</a>
       {store_badge(lang, STORE_GET, t['store_get'])}
       <p class="hero-meta">{t['hero_meta']} <span data-version>{t['windows']}</span></p>
     </div>
@@ -309,6 +311,11 @@ def home(lang):
       <h3>Mac</h3>
       <p>{t['mac_card']}</p>
       <a class="btn" href="{L['mac']}">{DOWNLOAD_ICON} {t['download_mac']}</a>
+    </div>
+    <div class="platform" data-android-card>
+      <h3>Android</h3>
+      <p>{t['android_card']}</p>
+      <a class="btn" href="{L['android']}">{DOWNLOAD_ICON} {t['download_android']}</a>
     </div>
   </div>
 </section>
@@ -409,9 +416,40 @@ def mac(lang):
     return head(lang, "mac", t["mac_title"], t["mac_p"]) + topbar(lang, "mac", t, False) + body + footer(lang, t)
 
 
+def android(lang):
+    t = T[lang]
+    steps = "".join(
+        f"""
+  <li class="release mac-step">
+    <h2>{h}</h2>
+    <p>{p}</p>
+  </li>"""
+        for h, p in t["android_steps"]
+    )
+    body = f"""
+<main class="news mac-guide">
+<section class="news-head">
+  <h1>{t['android_h']}</h1>
+  <p class="lede">{t['android_p']}</p>
+  <p class="news-all"><a class="btn" href="{DL_ANDROID}">{DOWNLOAD_ICON} {t['download_android']}</a></p>
+</section>
+<section>
+<ol class="news-list mac-steps">{steps}
+</ol>
+</section>
+<section class="news-list">
+  <div class="release"><h2>{t['android_upd_h']}</h2><p>{t['android_upd']}</p></div>
+  <div class="release"><h2>{t['android_what_h']}</h2><p>{t['android_what']}</p></div>
+  <div class="release"><h2>{t['android_why_h']}</h2><p>{t['android_why']}</p></div>
+</section>
+</main>
+"""
+    return head(lang, "android", t["android_title"], t["android_p"]) + topbar(lang, "android", t, False) + body + footer(lang, t)
+
+
 def sitemap():
     rows = []
-    for page in ("home", "news", "windows", "mac"):
+    for page in ("home", "news", "windows", "mac", "android"):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{LANGS[l][page]}"/>' for l in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{LANGS["fr"][page]}"/>'
         for l in LANGS:
@@ -426,7 +464,7 @@ def sitemap():
 print("→ site/sitemap.xml, site/robots.txt")
 
 for lang, L in LANGS.items():
-    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac)):
+    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac), ("android", android)):
         out = SITE / L[page].strip("/") / "index.html" if L[page] != "/" else SITE / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(fn(lang), encoding="utf-8")

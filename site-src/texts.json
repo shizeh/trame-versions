@@ -148,6 +148,10 @@
                 "Oui&#8239;! Trame fonctionne sur Mac (Apple Silicon et Intel, macOS 11 ou plus récent). Ouvrez le fichier .dmg et glissez Trame dans Applications. Au premier lancement, le Mac affiche une alerte&#8239;: allez dans Réglages Système &gt; Confidentialité et sécurité, puis cliquez sur «&#8239;Ouvrir quand même&#8239;». C’est à faire une seule fois. Vos fichiers .trame passent d’un ordinateur à l’autre, de Windows à Mac. <a href=\"{MAC}\">Le guide pas à pas</a>."
             ],
             [
+                "Et sur téléphone&#8239;?",
+                "Trame existe sur Android&#8239;: <a href=\"{ANDROID}\">voici comment l’installer</a>. Vous y écrivez et relisez vos livres, puis vous les envoyez vers l’ordinateur pour la couverture et l’export. Pas encore sur iPhone."
+            ],
+            [
                 "Puis-je publier sur Amazon KDP avec Trame&#8239;?",
                 "Oui. Trame connaît les formats KDP et calcule le dos de la couverture pour KDP. Vous obtenez le PDF de l’intérieur et celui de la couverture, prêts à téléverser, et un EPUB pour Kindle. Avant d’exporter, « Mon livre est-il prêt&#8239;? » vérifie ce qui manque."
             ],
@@ -255,9 +259,38 @@
             ]
         ],
         "win_why": "Windows affiche ce message pour les applications de petits éditeurs indépendants qui ne paient pas de certificat. Trame est gratuite et sans danger&#8239;: elle ne collecte aucune donnée, et vos livres restent sur votre ordinateur.",
-        "install_p": "Gratuit, sans compte. Choisissez votre ordinateur&#8239;: chaque page explique l’installation pas à pas.",
+        "install_p": "Gratuit, sans compte. Choisissez votre appareil&#8239;: chaque page explique l’installation pas à pas.",
         "win_card": "Windows 10 et 11",
-        "mac_card": "macOS 11 ou plus récent, Apple Silicon et Intel"
+        "mac_card": "macOS 11 ou plus récent, Apple Silicon et Intel",
+        "download_android": "Télécharger pour Android",
+        "android_title": "Installer Trame sur Android — Trame",
+        "android_h": "Installer Trame sur Android",
+        "android_p": "Deux minutes, une seule fois, depuis votre téléphone. Ensuite, Trame vous propose ses mises à jour.",
+        "android_steps": [
+            [
+                "Téléchargez Trame",
+                "Sur votre téléphone, touchez «&#8239;Télécharger pour Android&#8239;». Le fichier <strong>Trame.apk</strong> arrive dans vos téléchargements. Si le navigateur demande de confirmer, touchez <strong>Télécharger quand même</strong>."
+            ],
+            [
+                "Ouvrez le fichier",
+                "Touchez la notification de téléchargement, ou ouvrez l’appli <strong>Fichiers</strong> &gt; Téléchargements &gt; Trame.apk."
+            ],
+            [
+                "Autorisez l’installation",
+                "La première fois seulement, Android indique que votre navigateur n’est pas autorisé à installer des applis. Touchez <strong>Paramètres</strong>, activez <strong>Autoriser cette source</strong>, puis revenez en arrière."
+            ],
+            [
+                "Installez",
+                "Touchez <strong>Installer</strong>. Si Play Protect affiche «&#8239;Application inconnue&#8239;», touchez <strong>Plus de détails</strong>, puis <strong>Installer quand même</strong>. Trame apparaît avec vos autres applis."
+            ]
+        ],
+        "android_upd_h": "Et les mises à jour&#8239;?",
+        "android_upd": "Trame vous les propose tout seul au lancement. Touchez <strong>Mettre à jour</strong>, puis confirmez dans la fenêtre d’Android. Vos livres sont conservés. La première fois, Android demande d’autoriser Trame à installer ses mises à jour, comme à l’étape 3.",
+        "android_what_h": "Que fait Trame sur téléphone&#8239;?",
+        "android_what": "L’essentiel pour écrire où que vous soyez&#8239;: vos chapitres, l’écriture, la lecture de votre livre mis en page et ses réglages principaux. Pour la couverture et l’export PDF, EPUB et Word, envoyez le livre vers Trame sur ordinateur.",
+        "android_why_h": "Pourquoi pas le Play Store&#8239;?",
+        "android_why": "Trame est gratuite et indépendante. Android affiche ces messages pour toutes les applis installées hors du Play Store&#8239;: le fichier est signé par son auteur, et chaque mise à jour est vérifiée par Android avant d’être installée.",
+        "android_card": "Android 7 ou plus récent. Pour écrire et relire où que vous soyez."
     },
     "en": {
         "title": "Trame, the free app to write and format your book",
@@ -408,6 +441,10 @@
                 "Yes! Trame runs on Mac (Apple Silicon and Intel, macOS 11 or later). Open the .dmg file and drag Trame into Applications. The first time you open it, your Mac shows a warning: go to System Settings &gt; Privacy &amp; Security, then click “Open Anyway”. You only do this once. Your .trame files move freely between Windows and Mac. <a href=\"{MAC}\">Step-by-step guide</a>."
             ],
             [
+                "What about phones?",
+                "Trame is available on Android: <a href=\"{ANDROID}\">here is how to install it</a>. You write and reread your books there, then send them to your computer for the cover and export. Not on iPhone yet."
+            ],
+            [
                 "Can I publish on Amazon KDP with Trame?",
                 "Yes. Trame knows the KDP trim sizes and calculates the cover spine for KDP. You get the interior PDF and the cover PDF, ready to upload, plus an EPUB for Kindle. Before you export, “Is my book ready?” checks what’s missing."
             ],
@@ -515,9 +552,38 @@
             ]
         ],
         "win_why": "Windows shows this message for apps from small independent publishers who don’t pay for a certificate. Trame is free and safe: it collects no data, and your books stay on your computer.",
-        "install_p": "Free, no account. Pick your computer: each page walks you through the install.",
+        "install_p": "Free, no account. Pick your device: each page walks you through the install.",
         "win_card": "Windows 10 and 11",
-        "mac_card": "macOS 11 or later, Apple Silicon and Intel"
+        "mac_card": "macOS 11 or later, Apple Silicon and Intel",
+        "download_android": "Download for Android",
+        "android_title": "Install Trame on Android — Trame",
+        "android_h": "Install Trame on Android",
+        "android_p": "Two minutes, once, from your phone. After that, Trame offers its own updates.",
+        "android_steps": [
+            [
+                "Download Trame",
+                "On your phone, tap “Download for Android”. The file <strong>Trame.apk</strong> lands in your downloads. If the browser asks you to confirm, tap <strong>Download anyway</strong>."
+            ],
+            [
+                "Open the file",
+                "Tap the download notification, or open the <strong>Files</strong> app &gt; Downloads &gt; Trame.apk."
+            ],
+            [
+                "Allow the install",
+                "The first time only, Android says your browser isn’t allowed to install apps. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back."
+            ],
+            [
+                "Install",
+                "Tap <strong>Install</strong>. If Play Protect shows “Unknown app”, tap <strong>More details</strong>, then <strong>Install anyway</strong>. Trame appears with your other apps."
+            ]
+        ],
+        "android_upd_h": "What about updates?",
+        "android_upd": "Trame offers them on its own when it starts. Tap <strong>Update</strong>, then confirm in the Android window. Your books are kept. The first time, Android asks you to allow Trame to install its updates, as in step 3.",
+        "android_what_h": "What does Trame do on a phone?",
+        "android_what": "The essentials for writing wherever you are: your chapters, writing, reading your typeset book and its main settings. For the cover and the PDF, EPUB and Word export, send the book to Trame on your computer.",
+        "android_why_h": "Why not the Play Store?",
+        "android_why": "Trame is free and independent. Android shows these messages for every app installed outside the Play Store: the file is signed by its author, and Android checks each update before installing it.",
+        "android_card": "Android 7 or later. For writing and rereading wherever you are."
     },
     "es": {
         "title": "Trame, la app gratuita para escribir y maquetar tu libro",
@@ -668,6 +734,10 @@
                 "¡Sí! Trame funciona en Mac (Apple Silicon e Intel, macOS 11 o posterior). Abra el archivo .dmg y arrastre Trame a Aplicaciones. La primera vez, el Mac muestra un aviso: vaya a Ajustes del Sistema &gt; Privacidad y seguridad y haga clic en «Abrir igualmente». Solo hay que hacerlo una vez. Sus archivos .trame pasan de Windows a Mac sin problema. <a href=\"{MAC}\">Guía paso a paso</a>."
             ],
             [
+                "¿Y en el teléfono?",
+                "Trame está disponible en Android: <a href=\"{ANDROID}\">así se instala</a>. Allí escribe y relee sus libros, y luego los envía al ordenador para la cubierta y la exportación. Aún no en iPhone."
+            ],
+            [
                 "¿Puedo publicar en Amazon KDP con Trame?",
                 "Sí. Trame conoce los formatos de KDP y calcula el lomo de la cubierta para KDP. Obtienes el PDF del interior y el de la cubierta, listos para subir, y un EPUB para Kindle. Antes de exportar, «¿Está listo mi libro?» revisa lo que falta."
             ],
@@ -775,8 +845,37 @@
             ]
         ],
         "win_why": "Windows muestra este mensaje para las aplicaciones de pequeños editores independientes que no pagan un certificado. Trame es gratuita y segura: no recopila ningún dato y sus libros se quedan en su ordenador.",
-        "install_p": "Gratis, sin cuenta. Elija su ordenador: cada página explica la instalación paso a paso.",
+        "install_p": "Gratis, sin cuenta. Elija su dispositivo: cada página explica la instalación paso a paso.",
         "win_card": "Windows 10 y 11",
-        "mac_card": "macOS 11 o posterior, Apple Silicon e Intel"
+        "mac_card": "macOS 11 o posterior, Apple Silicon e Intel",
+        "download_android": "Descargar para Android",
+        "android_title": "Instalar Trame en Android — Trame",
+        "android_h": "Instalar Trame en Android",
+        "android_p": "Dos minutos, una sola vez, desde su teléfono. Después, Trame le propone sus actualizaciones.",
+        "android_steps": [
+            [
+                "Descargue Trame",
+                "En su teléfono, toque «Descargar para Android». El archivo <strong>Trame.apk</strong> llega a sus descargas. Si el navegador pide confirmación, toque <strong>Descargar de todos modos</strong>."
+            ],
+            [
+                "Abra el archivo",
+                "Toque la notificación de descarga, o abra la app <strong>Archivos</strong> &gt; Descargas &gt; Trame.apk."
+            ],
+            [
+                "Permita la instalación",
+                "Solo la primera vez, Android indica que su navegador no puede instalar apps. Toque <strong>Ajustes</strong>, active <strong>Permitir de esta fuente</strong> y vuelva atrás."
+            ],
+            [
+                "Instale",
+                "Toque <strong>Instalar</strong>. Si Play Protect muestra «Aplicación desconocida», toque <strong>Más detalles</strong> y luego <strong>Instalar de todos modos</strong>. Trame aparece con sus otras apps."
+            ]
+        ],
+        "android_upd_h": "¿Y las actualizaciones?",
+        "android_upd": "Trame se las propone solo al abrirse. Toque <strong>Actualizar</strong> y confirme en la ventana de Android. Sus libros se conservan. La primera vez, Android pide permitir que Trame instale sus actualizaciones, como en el paso 3.",
+        "android_what_h": "¿Qué hace Trame en el teléfono?",
+        "android_what": "Lo esencial para escribir donde esté: sus capítulos, la escritura, la lectura de su libro maquetado y sus ajustes principales. Para la cubierta y la exportación PDF, EPUB y Word, envíe el libro a Trame en el ordenador.",
+        "android_why_h": "¿Por qué no en Play Store?",
+        "android_why": "Trame es gratuita e independiente. Android muestra estos mensajes para todas las apps instaladas fuera de Play Store: el archivo está firmado por su autor, y Android comprueba cada actualización antes de instalarla.",
+        "android_card": "Android 7 o posterior. Para escribir y releer donde esté."
     }
 }
