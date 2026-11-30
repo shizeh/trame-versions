@@ -1,5 +1,26 @@
 [
  {
+  "version": "2.12.0",
+  "fr": {
+   "title": "Ouverture plus fluide",
+   "items": [
+    "Trame s’ouvre directement en grand, sans écran blanc au démarrage."
+   ]
+  },
+  "en": {
+   "title": "Smoother start",
+   "items": [
+    "Trame opens full size right away, with no blank screen at startup."
+   ]
+  },
+  "es": {
+   "title": "Apertura más fluida",
+   "items": [
+    "Trame se abre directamente en grande, sin pantalla en blanco al iniciar."
+   ]
+  }
+ },
+ {
   "version": "2.11.0",
   "fr": {
    "title": "Couverture et impression",
