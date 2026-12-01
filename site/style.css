@@ -456,3 +456,8 @@ main.news > section + section { margin-top: clamp(40px, 6vw, 64px); }
 @keyframes choose-up { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .choose[open] { animation: none; } .chev { transition: none; } }
 @media (max-width: 600px) { .mac-step img.phone-shot { aspect-ratio: 1 / 1.05; object-fit: cover; } }
+
+.linux-dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; align-items: center; margin-top: 26px; }
+.linux-dl span { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 600px) { .linux-dl { grid-template-columns: 1fr; gap: 6px; } .linux-dl span { margin-bottom: 12px; } }
+.mac-guide code { padding: 2px 6px; border-radius: 6px; background: var(--ground-deep); font-size: 0.9em; }

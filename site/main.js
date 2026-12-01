@@ -46,7 +46,7 @@
 
   // Quel appareil ? Il passe en premier dans chaque liste de choix, avec « Votre appareil ».
   const ua = navigator.userAgent;
-  const os = /Android/i.test(ua) ? "android" : /Macintosh|Mac OS X/.test(ua) && !("ontouchend" in document) ? "mac" : /Windows/.test(ua) ? "win" : "";
+  const os = /Android/i.test(ua) ? "android" : /Macintosh|Mac OS X/.test(ua) && !("ontouchend" in document) ? "mac" : /Windows/.test(ua) ? "win" : /Linux|X11|CrOS/.test(ua) ? "linux" : "";
   if (os) {
     document.querySelectorAll(".choose-list").forEach((list) => {
       const mine = list.querySelector(`[data-os="${os}"]`);

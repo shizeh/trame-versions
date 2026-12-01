@@ -15,7 +15,7 @@
         "store_get": "Obtenir Trame sur le Microsoft Store",
         "store_see": "Voir Trame sur le Microsoft Store",
         "hero_meta": "Gratuit, sans compte.",
-        "windows": "Windows, Mac et Android.",
+        "windows": "Windows, Mac, Android et Linux.",
         "version_text": "Version {v}, pour Windows 10 et 11.",
         "size_text": "(version {v}, {mo} Mo)",
         "video_label": "Présentation de Trame en 15 secondes : on écrit, Trame met le livre en page et prépare sa couverture.",
@@ -329,7 +329,40 @@
         "store_or_link": "Voir le guide du téléchargement direct",
         "win_or": "Vous préférez le Microsoft Store&#8239;?",
         "win_or_p": "Trame y est aussi, sans message d’avertissement à l’installation.",
-        "win_or_link": "Voir le guide du Microsoft Store"
+        "win_or_link": "Voir le guide du Microsoft Store",
+        "download_linux": "Télécharger pour Linux",
+        "linux_card": "Ubuntu, Debian, Linux Mint, Fedora… Ordinateurs 64 bits.",
+        "linux_title": "Installer Trame sur Linux — Trame",
+        "linux_h": "Installer Trame sur Linux",
+        "linux_p": "Deux minutes, une seule fois. Ensuite, Trame vous propose ses mises à jour.",
+        "linux_deb": "Trame.deb",
+        "linux_deb_p": "Ubuntu, Debian, Linux Mint, Pop!_OS, elementary…",
+        "linux_ai": "Trame.AppImage",
+        "linux_ai_p": "Toutes les autres distributions (Fedora, Arch, openSUSE…)",
+        "linux_steps": [
+            [
+                "Téléchargez Trame",
+                "Sur Ubuntu, Debian, Linux Mint ou Pop!_OS, prenez <strong>Trame.deb</strong>. Le fichier arrive dans vos Téléchargements."
+            ],
+            [
+                "Ouvrez le fichier",
+                "Double-cliquez sur <strong>Trame.deb</strong>&#8239;: la Logithèque s’ouvre (App Center sur Ubuntu, Gestionnaire de logiciels sur Mint). Cliquez sur <strong>Installer</strong>."
+            ],
+            [
+                "Confirmez avec votre mot de passe",
+                "Linux demande le mot de passe de votre session pour installer un logiciel. Tapez-le, puis <strong>S’authentifier</strong>."
+            ],
+            [
+                "Ouvrez Trame",
+                "Trame est rangée avec vos applications&#8239;: ouvrez le menu, tapez «&#8239;trame&#8239;», et cliquez sur son icône."
+            ]
+        ],
+        "linux_ai_h": "Une autre distribution&#8239;?",
+        "linux_ai_txt": "Téléchargez <strong>Trame.AppImage</strong>, faites un clic droit dessus &gt; <strong>Propriétés</strong> &gt; cochez <strong>Autoriser l’exécution</strong>, puis double-cliquez. Si rien ne s’ouvre, installez le paquet <strong>libfuse2</strong> (ou fuse2) de votre distribution.",
+        "linux_upd_h": "Et les mises à jour&#8239;?",
+        "linux_upd": "Trame vous les propose toute seule au lancement. Cliquez sur <strong>Mettre à jour</strong>&#8239;; avec Trame.deb, Linux redemande votre mot de passe. Vos livres sont conservés.",
+        "linux_term_h": "Vous préférez le terminal&#8239;?",
+        "linux_term": "Dans le dossier Téléchargements&#8239;: <code>sudo apt install ./Trame.deb</code>, puis lancez <code>trame</code>."
     },
     "en": {
         "title": "Trame, the free app to write and format your book",
@@ -347,7 +380,7 @@
         "store_get": "Get Trame from the Microsoft Store",
         "store_see": "See Trame on the Microsoft Store",
         "hero_meta": "Free, no account.",
-        "windows": "Windows, Mac and Android.",
+        "windows": "Windows, Mac, Android and Linux.",
         "version_text": "Version {v}, for Windows 10 and 11.",
         "size_text": "(version {v}, {mo} MB)",
         "video_label": "Trame in 15 seconds: you write, Trame lays out the book and prepares its cover.",
@@ -661,7 +694,40 @@
         "store_or_link": "See the direct download guide",
         "win_or": "Prefer the Microsoft Store?",
         "win_or_p": "Trame is there too, with no warning message during installation.",
-        "win_or_link": "See the Microsoft Store guide"
+        "win_or_link": "See the Microsoft Store guide",
+        "download_linux": "Download for Linux",
+        "linux_card": "Ubuntu, Debian, Linux Mint, Fedora… 64-bit computers.",
+        "linux_title": "Install Trame on Linux — Trame",
+        "linux_h": "Install Trame on Linux",
+        "linux_p": "Two minutes, once. After that, Trame offers its own updates.",
+        "linux_deb": "Trame.deb",
+        "linux_deb_p": "Ubuntu, Debian, Linux Mint, Pop!_OS, elementary…",
+        "linux_ai": "Trame.AppImage",
+        "linux_ai_p": "Every other distribution (Fedora, Arch, openSUSE…)",
+        "linux_steps": [
+            [
+                "Download Trame",
+                "On Ubuntu, Debian, Linux Mint or Pop!_OS, pick <strong>Trame.deb</strong>. The file lands in your Downloads."
+            ],
+            [
+                "Open the file",
+                "Double-click <strong>Trame.deb</strong>: your software center opens (App Center on Ubuntu, Software Manager on Mint). Click <strong>Install</strong>."
+            ],
+            [
+                "Confirm with your password",
+                "Linux asks for your session password to install software. Type it, then click <strong>Authenticate</strong>."
+            ],
+            [
+                "Open Trame",
+                "Trame sits with your other apps: open the menu, type “trame” and click its icon."
+            ]
+        ],
+        "linux_ai_h": "Another distribution?",
+        "linux_ai_txt": "Download <strong>Trame.AppImage</strong>, right-click it &gt; <strong>Properties</strong> &gt; tick <strong>Allow executing as program</strong>, then double-click it. If nothing opens, install your distribution’s <strong>libfuse2</strong> (or fuse2) package.",
+        "linux_upd_h": "What about updates?",
+        "linux_upd": "Trame offers them on its own when it starts. Click <strong>Update</strong>; with Trame.deb, Linux asks for your password again. Your books are kept.",
+        "linux_term_h": "Prefer the terminal?",
+        "linux_term": "In your Downloads folder: <code>sudo apt install ./Trame.deb</code>, then run <code>trame</code>."
     },
     "es": {
         "title": "Trame, la app gratuita para escribir y maquetar tu libro",
@@ -679,7 +745,7 @@
         "store_get": "Obtener Trame en Microsoft Store",
         "store_see": "Ver Trame en Microsoft Store",
         "hero_meta": "Gratis, sin cuenta.",
-        "windows": "Windows, Mac y Android.",
+        "windows": "Windows, Mac, Android y Linux.",
         "version_text": "Versión {v}, para Windows 10 y 11.",
         "size_text": "(versión {v}, {mo} MB)",
         "video_label": "Trame en 15 segundos: tú escribes, Trame maqueta el libro y prepara su cubierta.",
@@ -993,6 +1059,39 @@
         "store_or_link": "Ver la guía de descarga directa",
         "win_or": "¿Prefiere Microsoft Store?",
         "win_or_p": "Trame también está allí, sin mensaje de advertencia al instalar.",
-        "win_or_link": "Ver la guía de Microsoft Store"
+        "win_or_link": "Ver la guía de Microsoft Store",
+        "download_linux": "Descargar para Linux",
+        "linux_card": "Ubuntu, Debian, Linux Mint, Fedora… Ordenadores de 64 bits.",
+        "linux_title": "Instalar Trame en Linux — Trame",
+        "linux_h": "Instalar Trame en Linux",
+        "linux_p": "Dos minutos, una sola vez. Después, Trame le propone sus actualizaciones.",
+        "linux_deb": "Trame.deb",
+        "linux_deb_p": "Ubuntu, Debian, Linux Mint, Pop!_OS, elementary…",
+        "linux_ai": "Trame.AppImage",
+        "linux_ai_p": "Todas las demás distribuciones (Fedora, Arch, openSUSE…)",
+        "linux_steps": [
+            [
+                "Descargue Trame",
+                "En Ubuntu, Debian, Linux Mint o Pop!_OS, elija <strong>Trame.deb</strong>. El archivo llega a sus Descargas."
+            ],
+            [
+                "Abra el archivo",
+                "Haga doble clic en <strong>Trame.deb</strong>: se abre su centro de software (App Center en Ubuntu, Gestor de software en Mint). Haga clic en <strong>Instalar</strong>."
+            ],
+            [
+                "Confirme con su contraseña",
+                "Linux pide la contraseña de su sesión para instalar software. Escríbala y haga clic en <strong>Autenticar</strong>."
+            ],
+            [
+                "Abra Trame",
+                "Trame está con sus aplicaciones: abra el menú, escriba «trame» y haga clic en su icono."
+            ]
+        ],
+        "linux_ai_h": "¿Otra distribución?",
+        "linux_ai_txt": "Descargue <strong>Trame.AppImage</strong>, clic derecho &gt; <strong>Propiedades</strong> &gt; marque <strong>Permitir ejecutar</strong>, y haga doble clic. Si no se abre nada, instale el paquete <strong>libfuse2</strong> (o fuse2) de su distribución.",
+        "linux_upd_h": "¿Y las actualizaciones?",
+        "linux_upd": "Trame se las propone sola al abrirse. Haga clic en <strong>Actualizar</strong>; con Trame.deb, Linux vuelve a pedir su contraseña. Sus libros se conservan.",
+        "linux_term_h": "¿Prefiere el terminal?",
+        "linux_term": "En la carpeta Descargas: <code>sudo apt install ./Trame.deb</code> y luego ejecute <code>trame</code>."
     }
 }

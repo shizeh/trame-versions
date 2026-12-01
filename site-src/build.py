@@ -23,6 +23,8 @@ SHIZEH = "https://shizeh.com"
 DL = "https://github.com/shizeh/trame-versions/releases/latest"
 DL_MAC = "https://github.com/shizeh/trame-versions/releases/download/mac/Trame.dmg"
 DL_ANDROID = "/telecharger/android"
+DL_DEB = "/telecharger/linux-deb"
+DL_APPIMAGE = "/telecharger/linux-appimage"
 STORE_GET = "https://get.microsoft.com/installer/download/9n85tsx3h531?referrer=appbadge"
 STORE_PAGE = "https://apps.microsoft.com/detail/9n85tsx3h531"
 ISSUES = "https://github.com/shizeh/trame-versions/issues/new/choose"
@@ -32,9 +34,9 @@ INSTAGRAM = "https://www.instagram.com/baptisteshizeh/"
 GITHUB = "https://github.com/shizeh"
 
 LANGS = {
-    "fr": {"home": "/", "install": "/installer/", "windows": "/windows/", "store": "/windows/store/", "mac": "/mac/", "android": "/android/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
-    "en": {"home": "/en/", "install": "/en/install/", "windows": "/en/windows/", "store": "/en/windows/store/", "mac": "/en/mac/", "android": "/en/android/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
-    "es": {"home": "/es/", "install": "/es/instalar/", "windows": "/es/windows/", "store": "/es/windows/store/", "mac": "/es/mac/", "android": "/es/android/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
+    "fr": {"home": "/", "install": "/installer/", "windows": "/windows/", "store": "/windows/store/", "mac": "/mac/", "android": "/android/", "linux": "/linux/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
+    "en": {"home": "/en/", "install": "/en/install/", "windows": "/en/windows/", "store": "/en/windows/store/", "mac": "/en/mac/", "android": "/en/android/", "linux": "/en/linux/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
+    "es": {"home": "/es/", "install": "/es/instalar/", "windows": "/es/windows/", "store": "/es/windows/store/", "mac": "/es/mac/", "android": "/es/android/", "linux": "/es/linux/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
 }
 
 T = json.loads((SRC / "texts.json").read_text(encoding="utf-8"))
@@ -186,6 +188,9 @@ def chooser(lang, t):
   </a>
   <a class="os os-link" data-os="android" href="{L['android']}">
     <span class="os-head">{PHONE}<span><span class="os-name">Android <span class="os-yours">{t['yours']}</span></span><small>{t['android_card']}</small></span></span>{CHEVRON}
+  </a>
+    <a class="os os-link" data-os="linux" href="{L['linux']}">
+    <span class="os-head">{LAPTOP}<span><span class="os-name">Linux <span class="os-yours">{t['yours']}</span></span><small>{t['linux_card']}</small></span></span>{CHEVRON}
   </a>
 </div>"""
 
@@ -514,9 +519,44 @@ def store(lang):
     return head(lang, "store", t["store_title"], t["store_p"]) + topbar(lang, "store", t, False) + body + footer(lang, t)
 
 
+def linux(lang):
+    t = T[lang]
+    steps = "".join(
+        f"""
+  <li class="release mac-step">
+    <h2>{h}</h2>
+    <p>{p}</p>
+    <img src="/img/linux-{i}{'' if lang == 'fr' else '-' + lang}.webp" width="720" height="460" alt="{attr(re.sub('<[^>]+>', '', h))}" loading="lazy">
+  </li>"""
+        for i, (h, p) in enumerate(t["linux_steps"], 1)
+    )
+    body = f"""
+<main class="news mac-guide">
+<section class="news-head">
+  <h1>{t['linux_h']}</h1>
+  <p class="lede">{t['linux_p']}</p>
+  <div class="linux-dl">
+    <a class="btn" href="{DL_DEB}">{DOWNLOAD_ICON} {t['linux_deb']}</a><span>{t['linux_deb_p']}</span>
+    <a class="btn btn-light" href="{DL_APPIMAGE}">{DOWNLOAD_ICON} {t['linux_ai']}</a><span>{t['linux_ai_p']}</span>
+  </div>
+</section>
+<section>
+<ol class="news-list mac-steps">{steps}
+</ol>
+</section>
+<section class="news-list">
+  <div class="release"><h2>{t['linux_ai_h']}</h2><p>{t['linux_ai_txt']}</p></div>
+  <div class="release"><h2>{t['linux_upd_h']}</h2><p>{t['linux_upd']}</p></div>
+  <div class="release"><h2>{t['linux_term_h']}</h2><p>{t['linux_term']}</p></div>
+</section>
+</main>
+"""
+    return head(lang, "linux", t["linux_title"], t["linux_p"]) + topbar(lang, "linux", t, False) + body + footer(lang, t)
+
+
 def sitemap():
     rows = []
-    for page in ("home", "news", "install", "windows", "store", "mac", "android"):
+    for page in ("home", "news", "install", "windows", "store", "mac", "android", "linux"):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{LANGS[l][page]}"/>' for l in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{LANGS["fr"][page]}"/>'
         for l in LANGS:
@@ -531,7 +571,7 @@ def sitemap():
 print("→ site/sitemap.xml, site/robots.txt")
 
 for lang, L in LANGS.items():
-    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac), ("android", android), ("install", installer), ("store", store)):
+    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac), ("android", android), ("install", installer), ("store", store), ("linux", linux)):
         out = SITE / L[page].strip("/") / "index.html" if L[page] != "/" else SITE / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(fn(lang), encoding="utf-8")
