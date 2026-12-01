@@ -22,7 +22,7 @@ SHIZEH = "https://shizeh.com"
 
 DL = "https://github.com/shizeh/trame-versions/releases/latest"
 DL_MAC = "https://github.com/shizeh/trame-versions/releases/download/mac/Trame.dmg"
-DL_ANDROID = "https://github.com/shizeh/trame-versions/releases/download/android/Trame.apk"
+DL_ANDROID = "/telecharger/android"
 STORE_GET = "https://get.microsoft.com/installer/download/9n85tsx3h531?referrer=appbadge"
 STORE_PAGE = "https://apps.microsoft.com/detail/9n85tsx3h531"
 ISSUES = "https://github.com/shizeh/trame-versions/issues/new/choose"
