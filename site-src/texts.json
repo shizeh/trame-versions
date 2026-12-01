@@ -15,7 +15,7 @@
         "store_get": "Obtenir Trame sur le Microsoft Store",
         "store_see": "Voir Trame sur le Microsoft Store",
         "hero_meta": "Gratuit, sans compte.",
-        "windows": "Windows 10 et 11, et Mac.",
+        "windows": "Windows, Mac et Android.",
         "version_text": "Version {v}, pour Windows 10 et 11.",
         "size_text": "(version {v}, {mo} Mo)",
         "video_label": "Présentation de Trame en 15 secondes : on écrit, Trame met le livre en page et prépare sa couverture.",
@@ -240,8 +240,8 @@
         "mac_tip_h": "Vous avez ouvert Trame sans le ranger&#8239;?",
         "mac_tip": "Pas de souci&#8239;: Trame vous propose «&#8239;Installer dans Applications&#8239;». Acceptez, il s’y range tout seul et se relance.",
         "mac_img_alt": "La fenêtre de Trame.dmg : l’icône Trame, une flèche, et le dossier Applications.",
-        "win_title": "Installer Trame sur Windows — Trame",
-        "win_h": "Installer Trame sur Windows",
+        "win_title": "Télécharger Trame pour Windows — Trame",
+        "win_h": "Télécharger Trame pour Windows",
         "win_p": "Deux minutes, une seule fois. Ensuite, Trame se met à jour tout seul.",
         "win_link": "Le guide d’installation sur Windows",
         "win_steps": [
@@ -290,7 +290,46 @@
         "android_what": "L’essentiel pour écrire où que vous soyez&#8239;: vos chapitres, l’écriture, la lecture de votre livre mis en page et ses réglages principaux. Pour la couverture et l’export PDF, EPUB et Word, envoyez le livre vers Trame sur ordinateur.",
         "android_why_h": "Pourquoi pas le Play Store&#8239;?",
         "android_why": "Trame est gratuite et indépendante. Android affiche ces messages pour toutes les applis installées hors du Play Store&#8239;: le fichier est signé par son auteur, et chaque mise à jour est vérifiée par Android avant d’être installée.",
-        "android_card": "Android 7 ou plus récent. Pour écrire et relire où que vous soyez."
+        "android_card": "Android 7 ou plus récent. Pour écrire et relire où que vous soyez.",
+        "nav_install": "Installer",
+        "dl_btn": "Télécharger Trame",
+        "close": "Fermer",
+        "choose_h": "Sur quel appareil&#8239;?",
+        "choose_p": "Chaque choix mène à un guide pas à pas. Gratuit, sans compte.",
+        "yours": "Votre appareil",
+        "recommended": "Recommandé",
+        "win_req": "Windows 10 et 11",
+        "store_opt_h": "Microsoft Store",
+        "store_opt_p": "Le plus simple, sans message d’avertissement. Vous recevez les grandes versions.",
+        "direct_opt_h": "Téléchargement direct",
+        "direct_opt_p": "Chaque nouveauté dès sa sortie. Windows affiche un avertissement la première fois.",
+        "inst_title": "Installer Trame — Trame",
+        "inst_h": "Installer Trame",
+        "inst_p": "Choisissez votre appareil&#8239;: un guide simple vous accompagne jusqu’au bout. Trame est gratuite, sans compte et sans publicité, et vos livres restent chez vous.",
+        "store_title": "Installer Trame depuis le Microsoft Store — Trame",
+        "store_h": "Installer Trame depuis le Microsoft Store",
+        "store_p": "Une minute, sans message d’avertissement. Ensuite, le Store tient Trame à jour.",
+        "store_steps": [
+            [
+                "Ouvrez la page de Trame",
+                "Cliquez sur le bouton «&#8239;Obtenir sur le Microsoft Store&#8239;» ci-dessus. L’application Microsoft Store s’ouvre sur la page de Trame."
+            ],
+            [
+                "Cliquez sur «&#8239;Obtenir&#8239;»",
+                "Le Store télécharge et installe Trame tout seul. Aucun compte Microsoft n’est nécessaire pour une application gratuite."
+            ],
+            [
+                "Ouvrez Trame",
+                "Cliquez sur «&#8239;Ouvrir&#8239;» dans le Store, ou cherchez Trame dans le menu Démarrer."
+            ]
+        ],
+        "store_upd_h": "Et les mises à jour&#8239;?",
+        "store_upd": "Le Microsoft Store installe les grandes versions de Trame tout seul. Pour recevoir chaque nouveauté dès sa sortie, préférez le téléchargement direct.",
+        "store_or": "Vous préférez le téléchargement direct&#8239;?",
+        "store_or_link": "Voir le guide du téléchargement direct",
+        "win_or": "Vous préférez le Microsoft Store&#8239;?",
+        "win_or_p": "Trame y est aussi, sans message d’avertissement à l’installation.",
+        "win_or_link": "Voir le guide du Microsoft Store"
     },
     "en": {
         "title": "Trame, the free app to write and format your book",
@@ -308,7 +347,7 @@
         "store_get": "Get Trame from the Microsoft Store",
         "store_see": "See Trame on the Microsoft Store",
         "hero_meta": "Free, no account.",
-        "windows": "Windows 10 and 11, and Mac.",
+        "windows": "Windows, Mac and Android.",
         "version_text": "Version {v}, for Windows 10 and 11.",
         "size_text": "(version {v}, {mo} MB)",
         "video_label": "Trame in 15 seconds: you write, Trame lays out the book and prepares its cover.",
@@ -533,8 +572,8 @@
         "mac_tip_h": "Opened Trame without moving it?",
         "mac_tip": "No problem: Trame offers to “Install in Applications”. Accept, and it moves itself there and restarts.",
         "mac_img_alt": "The Trame.dmg window: the Trame icon, an arrow, and the Applications folder.",
-        "win_title": "Install Trame on Windows — Trame",
-        "win_h": "Install Trame on Windows",
+        "win_title": "Download Trame for Windows — Trame",
+        "win_h": "Download Trame for Windows",
         "win_p": "Two minutes, just once. After that, Trame updates itself.",
         "win_link": "Windows installation guide",
         "win_steps": [
@@ -583,7 +622,46 @@
         "android_what": "The essentials for writing wherever you are: your chapters, writing, reading your typeset book and its main settings. For the cover and the PDF, EPUB and Word export, send the book to Trame on your computer.",
         "android_why_h": "Why not the Play Store?",
         "android_why": "Trame is free and independent. Android shows these messages for every app installed outside the Play Store: the file is signed by its author, and Android checks each update before installing it.",
-        "android_card": "Android 7 or later. For writing and rereading wherever you are."
+        "android_card": "Android 7 or later. For writing and rereading wherever you are.",
+        "nav_install": "Install",
+        "dl_btn": "Download Trame",
+        "close": "Close",
+        "choose_h": "Which device?",
+        "choose_p": "Each choice leads to a step-by-step guide. Free, no account.",
+        "yours": "Your device",
+        "recommended": "Recommended",
+        "win_req": "Windows 10 and 11",
+        "store_opt_h": "Microsoft Store",
+        "store_opt_p": "The simplest, with no warning message. You get the major versions.",
+        "direct_opt_h": "Direct download",
+        "direct_opt_p": "Every new feature as soon as it’s out. Windows shows a warning the first time.",
+        "inst_title": "Install Trame — Trame",
+        "inst_h": "Install Trame",
+        "inst_p": "Pick your device: a simple guide takes you all the way. Trame is free, with no account and no ads, and your books stay with you.",
+        "store_title": "Install Trame from the Microsoft Store — Trame",
+        "store_h": "Install Trame from the Microsoft Store",
+        "store_p": "One minute, with no warning message. After that, the Store keeps Trame up to date.",
+        "store_steps": [
+            [
+                "Open Trame’s page",
+                "Click the “Get it from Microsoft” button above. The Microsoft Store app opens on Trame’s page."
+            ],
+            [
+                "Click “Get”",
+                "The Store downloads and installs Trame on its own. No Microsoft account is needed for a free app."
+            ],
+            [
+                "Open Trame",
+                "Click “Open” in the Store, or search for Trame in the Start menu."
+            ]
+        ],
+        "store_upd_h": "What about updates?",
+        "store_upd": "The Microsoft Store installs Trame’s major versions on its own. To get every new feature as soon as it’s out, choose the direct download instead.",
+        "store_or": "Prefer the direct download?",
+        "store_or_link": "See the direct download guide",
+        "win_or": "Prefer the Microsoft Store?",
+        "win_or_p": "Trame is there too, with no warning message during installation.",
+        "win_or_link": "See the Microsoft Store guide"
     },
     "es": {
         "title": "Trame, la app gratuita para escribir y maquetar tu libro",
@@ -601,7 +679,7 @@
         "store_get": "Obtener Trame en Microsoft Store",
         "store_see": "Ver Trame en Microsoft Store",
         "hero_meta": "Gratis, sin cuenta.",
-        "windows": "Windows 10 y 11, y Mac.",
+        "windows": "Windows, Mac y Android.",
         "version_text": "Versión {v}, para Windows 10 y 11.",
         "size_text": "(versión {v}, {mo} MB)",
         "video_label": "Trame en 15 segundos: tú escribes, Trame maqueta el libro y prepara su cubierta.",
@@ -826,8 +904,8 @@
         "mac_tip_h": "¿Abrió Trame sin moverlo?",
         "mac_tip": "No pasa nada: Trame le propone «Instalar en Aplicaciones». Acepte, y se mueve solo y se vuelve a abrir.",
         "mac_img_alt": "La ventana de Trame.dmg: el icono de Trame, una flecha y la carpeta Aplicaciones.",
-        "win_title": "Instalar Trame en Windows — Trame",
-        "win_h": "Instalar Trame en Windows",
+        "win_title": "Descargar Trame para Windows — Trame",
+        "win_h": "Descargar Trame para Windows",
         "win_p": "Dos minutos, una sola vez. Después, Trame se actualiza solo.",
         "win_link": "Guía de instalación en Windows",
         "win_steps": [
@@ -876,6 +954,45 @@
         "android_what": "Lo esencial para escribir donde esté: sus capítulos, la escritura, la lectura de su libro maquetado y sus ajustes principales. Para la cubierta y la exportación PDF, EPUB y Word, envíe el libro a Trame en el ordenador.",
         "android_why_h": "¿Por qué no en Play Store?",
         "android_why": "Trame es gratuita e independiente. Android muestra estos mensajes para todas las apps instaladas fuera de Play Store: el archivo está firmado por su autor, y Android comprueba cada actualización antes de instalarla.",
-        "android_card": "Android 7 o posterior. Para escribir y releer donde esté."
+        "android_card": "Android 7 o posterior. Para escribir y releer donde esté.",
+        "nav_install": "Instalar",
+        "dl_btn": "Descargar Trame",
+        "close": "Cerrar",
+        "choose_h": "¿En qué dispositivo?",
+        "choose_p": "Cada opción lleva a una guía paso a paso. Gratis, sin cuenta.",
+        "yours": "Su dispositivo",
+        "recommended": "Recomendado",
+        "win_req": "Windows 10 y 11",
+        "store_opt_h": "Microsoft Store",
+        "store_opt_p": "Lo más sencillo, sin mensaje de advertencia. Recibe las versiones principales.",
+        "direct_opt_h": "Descarga directa",
+        "direct_opt_p": "Cada novedad en cuanto sale. Windows muestra una advertencia la primera vez.",
+        "inst_title": "Instalar Trame — Trame",
+        "inst_h": "Instalar Trame",
+        "inst_p": "Elija su dispositivo: una guía sencilla le acompaña hasta el final. Trame es gratuita, sin cuenta ni publicidad, y sus libros se quedan con usted.",
+        "store_title": "Instalar Trame desde Microsoft Store — Trame",
+        "store_h": "Instalar Trame desde Microsoft Store",
+        "store_p": "Un minuto, sin mensaje de advertencia. Después, la Store mantiene Trame al día.",
+        "store_steps": [
+            [
+                "Abra la página de Trame",
+                "Haga clic en el botón «Obtener en Microsoft Store» de arriba. La app Microsoft Store se abre en la página de Trame."
+            ],
+            [
+                "Haga clic en «Obtener»",
+                "La Store descarga e instala Trame sola. No hace falta cuenta Microsoft para una app gratuita."
+            ],
+            [
+                "Abra Trame",
+                "Haga clic en «Abrir» en la Store, o busque Trame en el menú Inicio."
+            ]
+        ],
+        "store_upd_h": "¿Y las actualizaciones?",
+        "store_upd": "Microsoft Store instala sola las versiones principales de Trame. Para recibir cada novedad en cuanto sale, elija la descarga directa.",
+        "store_or": "¿Prefiere la descarga directa?",
+        "store_or_link": "Ver la guía de descarga directa",
+        "win_or": "¿Prefiere Microsoft Store?",
+        "win_or_p": "Trame también está allí, sin mensaje de advertencia al instalar.",
+        "win_or_link": "Ver la guía de Microsoft Store"
     }
 }

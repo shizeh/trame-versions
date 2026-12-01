@@ -31,14 +31,17 @@ INSTAGRAM = "https://www.instagram.com/baptisteshizeh/"
 GITHUB = "https://github.com/shizeh"
 
 LANGS = {
-    "fr": {"home": "/", "windows": "/windows/", "mac": "/mac/", "android": "/android/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
-    "en": {"home": "/en/", "windows": "/en/windows/", "mac": "/en/mac/", "android": "/en/android/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
-    "es": {"home": "/es/", "windows": "/es/windows/", "mac": "/es/mac/", "android": "/es/android/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
+    "fr": {"home": "/", "install": "/installer/", "windows": "/windows/", "store": "/windows/store/", "mac": "/mac/", "android": "/android/", "news": "/nouveautes/", "badge": "fr-fr", "pdf": "/exemple/mira.pdf", "img": "/img/"},
+    "en": {"home": "/en/", "install": "/en/install/", "windows": "/en/windows/", "store": "/en/windows/store/", "mac": "/en/mac/", "android": "/en/android/", "news": "/en/whats-new/", "badge": "en-us", "pdf": "/exemple/mira-en.pdf", "img": "/img/en/"},
+    "es": {"home": "/es/", "install": "/es/instalar/", "windows": "/es/windows/", "store": "/es/windows/store/", "mac": "/es/mac/", "android": "/es/android/", "news": "/es/novedades/", "badge": "es-es", "pdf": "/exemple/mira-es.pdf", "img": "/img/es/"},
 }
 
 T = json.loads((SRC / "texts.json").read_text(encoding="utf-8"))
 
 DOWNLOAD_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-8 15a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>'
+CHEVRON = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>'
+LAPTOP = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg>'
+PHONE = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 18h3"/></svg>'
 INSTA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8C4.4 5.6 5.6 4.4 8.2 4.3c1-.1 1.3-.1 3.8-.1ZM12 2.5c-2.6 0-2.9 0-3.9.1-3.5.2-5.4 2.1-5.6 5.6-.1 1-.1 1.3-.1 3.8s0 2.9.1 3.9c.2 3.5 2.1 5.4 5.6 5.6 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.5-.2 5.4-2.1 5.6-5.6.1-1 .1-1.3.1-3.9s0-2.8-.1-3.8c-.2-3.5-2.1-5.4-5.6-5.6-1-.1-1.3-.1-3.9-.1Z"/></svg>'
 GITHUB_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2.2Z"/></svg>'
 
@@ -160,10 +163,43 @@ def topbar(lang, page, t, on_home):
     <a href="{anchor}#parcours">{t['nav_discover']}</a>
     <a href="{anchor}#faq">{t['nav_faq']}</a>
     <a href="{L['news']}">{t['nav_news']}</a>
+    <a href="{L['install']}">{t['nav_install']}</a>
     <span class="langs" role="group" aria-label="{attr(t['lang_label'])}">{switch}</span>
-    <a class="top-cta" href="{anchor}#installer">{t['nav_download']}</a>
+    <a class="top-cta" href="{L['install']}" data-choose>{t['nav_download']}</a>
   </nav>
 </header>
+"""
+
+
+def chooser(lang, t):
+    """Le choix de l'appareil : Windows (Store ou direct), Mac, Android. Chaque lien mène à son guide."""
+    L = LANGS[lang]
+    return f"""<div class="choose-list">
+  <div class="os" data-os="win">
+    <div class="os-head">{LAPTOP}<div><h3>Windows <span class="os-yours">{t['yours']}</span></h3><p>{t['win_req']}</p></div></div>
+    <a class="opt" href="{L['store']}"><span class="opt-text"><strong>{t['store_opt_h']} <span class="tag">{t['recommended']}</span></strong><small>{t['store_opt_p']}</small></span>{CHEVRON}</a>
+    <a class="opt" href="{L['windows']}"><span class="opt-text"><strong>{t['direct_opt_h']}</strong><small>{t['direct_opt_p']}</small></span>{CHEVRON}</a>
+  </div>
+  <a class="os os-link" data-os="mac" href="{L['mac']}">
+    <span class="os-head">{LAPTOP}<span><span class="os-name">Mac <span class="os-yours">{t['yours']}</span></span><small>{t['mac_card']}</small></span></span>{CHEVRON}
+  </a>
+  <a class="os os-link" data-os="android" href="{L['android']}">
+    <span class="os-head">{PHONE}<span><span class="os-name">Android <span class="os-yours">{t['yours']}</span></span><small>{t['android_card']}</small></span></span>{CHEVRON}
+  </a>
+</div>"""
+
+
+def choose_dialog(lang, t):
+    return f"""
+<dialog class="choose" id="choose" aria-labelledby="choose-h">
+  <div class="choose-box">
+    <div class="choose-top">
+      <div><h2 id="choose-h">{t['choose_h']}</h2><p>{t['choose_p']}</p></div>
+      <button type="button" class="choose-close" data-close aria-label="{attr(t['close'])}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    {chooser(lang, t)}
+  </div>
+</dialog>
 """
 
 
@@ -186,6 +222,7 @@ def footer(lang, t):
   </nav>
 </footer>
 
+{choose_dialog(lang, t)}
 <script src="/main.js" defer></script>
 </body>
 </html>
@@ -242,10 +279,7 @@ def home(lang):
     <h1>{t['h1']}</h1>
     <p class="lede">{t['lede']}</p>
     <div class="hero-actions">
-      <a class="btn" href="{L['windows']}" data-win>{DOWNLOAD_ICON} {t['download_windows']}</a>
-      <a class="btn btn-light" href="{L['mac']}" data-mac>{DOWNLOAD_ICON} {t['download_mac']}</a>
-      <a class="btn" href="{L['android']}" data-android hidden>{DOWNLOAD_ICON} {t['download_android']}</a>
-      {store_badge(lang, STORE_GET, t['store_get'])}
+      <a class="btn btn-big" href="{L['install']}" data-choose>{DOWNLOAD_ICON} {t['dl_btn']}</a>
       <p class="hero-meta">{t['hero_meta']} <span data-version>{t['windows']}</span></p>
     </div>
   </div>
@@ -299,25 +333,11 @@ def home(lang):
 </section>
 
 <section class="installer" id="installer" aria-labelledby="installer-h">
-  <h2 id="installer-h">{t['install_h']}</h2>
-  <p class="installer-p">{t['install_p']}</p>
-  <div class="platforms">
-    <div class="platform" data-win-card>
-      <h3>Windows</h3>
-      <p>{t['win_card']}</p>
-      <a class="btn" href="{L['windows']}">{DOWNLOAD_ICON} {t['download_windows']}</a>
-    </div>
-    <div class="platform" data-mac-card>
-      <h3>Mac</h3>
-      <p>{t['mac_card']}</p>
-      <a class="btn" href="{L['mac']}">{DOWNLOAD_ICON} {t['download_mac']}</a>
-    </div>
-    <div class="platform" data-android-card>
-      <h3>Android</h3>
-      <p>{t['android_card']}</p>
-      <a class="btn" href="{L['android']}">{DOWNLOAD_ICON} {t['download_android']}</a>
-    </div>
+  <div class="installer-intro">
+    <h2 id="installer-h">{t['install_h']}</h2>
+    <p class="installer-p">{t['choose_p']}</p>
   </div>
+  {chooser(lang, t)}
 </section>
 
 </main>
@@ -348,8 +368,7 @@ def news(lang):
 <section class="news-list">{''.join(items)}
 </section>
 <section class="news-cta">
-  <a class="btn" href="{LANGS[lang]['windows']}" data-win>{DOWNLOAD_ICON} {t['download_windows']}</a>
-  <a class="btn btn-light" href="{LANGS[lang]['mac']}" data-mac>{DOWNLOAD_ICON} {t['download_mac']}</a>
+  <a class="btn" href="{LANGS[lang]['install']}" data-choose>{DOWNLOAD_ICON} {t['dl_btn']}</a>
 </section>
 </main>
 """
@@ -378,7 +397,7 @@ def windows(lang):
 </ol>
 </section>
 <section class="news-list">
-  <div class="release store-box"><p>{t['store_alt']}</p>{store_badge(lang, STORE_GET, t['store_get'], lazy=True)}</div>
+  <div class="release"><h2>{t['win_or']}</h2><p>{t['win_or_p']} <a href="{LANGS[lang]['store']}">{t['win_or_link']}</a></p></div>
   <div class="release"><h2>{t['mac_why_h']}</h2><p>{t['win_why']}</p></div>
 </section>
 </main>
@@ -447,9 +466,55 @@ def android(lang):
     return head(lang, "android", t["android_title"], t["android_p"]) + topbar(lang, "android", t, False) + body + footer(lang, t)
 
 
+def installer(lang):
+    t = T[lang]
+    body = f"""
+<main class="news mac-guide">
+<section class="news-head">
+  <h1>{t['inst_h']}</h1>
+  <p class="lede">{t['inst_p']}</p>
+</section>
+<section class="inst-page">
+{chooser(lang, t)}
+</section>
+</main>
+"""
+    return head(lang, "install", t["inst_title"], t["inst_p"]) + topbar(lang, "install", t, False) + body + footer(lang, t)
+
+
+def store(lang):
+    t = T[lang]
+    steps = "".join(
+        f"""
+  <li class="release mac-step">
+    <h2>{h}</h2>
+    <p>{p}</p>
+  </li>"""
+        for h, p in t["store_steps"]
+    )
+    body = f"""
+<main class="news mac-guide">
+<section class="news-head">
+  <h1>{t['store_h']}</h1>
+  <p class="lede">{t['store_p']}</p>
+  <p class="news-all">{store_badge(lang, STORE_GET, t['store_get'])}</p>
+</section>
+<section>
+<ol class="news-list mac-steps">{steps}
+</ol>
+</section>
+<section class="news-list">
+  <div class="release"><h2>{t['store_upd_h']}</h2><p>{t['store_upd']}</p></div>
+  <div class="release"><h2>{t['store_or']}</h2><p><a href="{LANGS[lang]['windows']}">{t['store_or_link']}</a></p></div>
+</section>
+</main>
+"""
+    return head(lang, "store", t["store_title"], t["store_p"]) + topbar(lang, "store", t, False) + body + footer(lang, t)
+
+
 def sitemap():
     rows = []
-    for page in ("home", "news", "windows", "mac", "android"):
+    for page in ("home", "news", "install", "windows", "store", "mac", "android"):
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}{LANGS[l][page]}"/>' for l in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{LANGS["fr"][page]}"/>'
         for l in LANGS:
@@ -464,7 +529,7 @@ def sitemap():
 print("→ site/sitemap.xml, site/robots.txt")
 
 for lang, L in LANGS.items():
-    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac), ("android", android)):
+    for page, fn in (("home", home), ("news", news), ("windows", windows), ("mac", mac), ("android", android), ("install", installer), ("store", store)):
         out = SITE / L[page].strip("/") / "index.html" if L[page] != "/" else SITE / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(fn(lang), encoding="utf-8")

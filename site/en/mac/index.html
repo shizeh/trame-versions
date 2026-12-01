@@ -43,8 +43,9 @@
     <a href="/en/#parcours">Discover</a>
     <a href="/en/#faq">FAQ</a>
     <a href="/en/whats-new/">What’s new</a>
+    <a href="/en/install/">Install</a>
     <span class="langs" role="group" aria-label="Language"><a href="/mac/" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/mac/" hreflang="en" lang="en" data-setlang="en" aria-current="true">EN</a><a href="/es/mac/" hreflang="es" lang="es" data-setlang="es">ES</a></span>
-    <a class="top-cta" href="/en/#installer">Download</a>
+    <a class="top-cta" href="/en/install/" data-choose>Download</a>
   </nav>
 </header>
 
@@ -99,6 +100,29 @@
     <a href="https://github.com/shizeh/trame-versions/blob/main/CONFIDENTIALITE.md">Privacy</a>
   </nav>
 </footer>
+
+
+<dialog class="choose" id="choose" aria-labelledby="choose-h">
+  <div class="choose-box">
+    <div class="choose-top">
+      <div><h2 id="choose-h">Which device?</h2><p>Each choice leads to a step-by-step guide. Free, no account.</p></div>
+      <button type="button" class="choose-close" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="choose-list">
+  <div class="os" data-os="win">
+    <div class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><div><h3>Windows <span class="os-yours">Your device</span></h3><p>Windows 10 and 11</p></div></div>
+    <a class="opt" href="/en/windows/store/"><span class="opt-text"><strong>Microsoft Store <span class="tag">Recommended</span></strong><small>The simplest, with no warning message. You get the major versions.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+    <a class="opt" href="/en/windows/"><span class="opt-text"><strong>Direct download</strong><small>Every new feature as soon as it’s out. Windows shows a warning the first time.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+  </div>
+  <a class="os os-link" data-os="mac" href="/en/mac/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><span><span class="os-name">Mac <span class="os-yours">Your device</span></span><small>macOS 11 or later, Apple Silicon and Intel</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="os os-link" data-os="android" href="/en/android/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 18h3"/></svg><span><span class="os-name">Android <span class="os-yours">Your device</span></span><small>Android 7 or later. For writing and rereading wherever you are.</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+</div>
+  </div>
+</dialog>
 
 <script src="/main.js" defer></script>
 </body>

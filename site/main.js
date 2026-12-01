@@ -44,43 +44,38 @@
     video.controls = true;
   }
 
-  // Sur Mac, le bouton Mac passe en premier et en couleur.
-  const onMac = /Macintosh|Mac OS X/.test(navigator.userAgent) && !("ontouchend" in document);
-  if (onMac) {
-    document.querySelectorAll("a.store").forEach((a) => (a.hidden = true)); // Microsoft Store : Windows seulement
-    // Section « Installer » : la carte Mac en premier.
-    const mc = document.querySelector("[data-mac-card]");
-    const wc = document.querySelector("[data-win-card]");
-    if (mc && wc) wc.before(mc);
-    document.querySelectorAll("[data-mac]").forEach((mac) => {
-      const win = mac.parentElement.querySelector("[data-win]");
-      if (!win) return;
-      mac.classList.remove("btn-light");
-      win.classList.add("btn-light");
-      win.before(mac);
+  // Quel appareil ? Il passe en premier dans chaque liste de choix, avec « Votre appareil ».
+  const ua = navigator.userAgent;
+  const os = /Android/i.test(ua) ? "android" : /Macintosh|Mac OS X/.test(ua) && !("ontouchend" in document) ? "mac" : /Windows/.test(ua) ? "win" : "";
+  if (os) {
+    document.querySelectorAll(".choose-list").forEach((list) => {
+      const mine = list.querySelector(`[data-os="${os}"]`);
+      if (!mine) return;
+      mine.classList.add("is-yours");
+      list.prepend(mine);
     });
   }
 
-  // Sur un téléphone Android : le bouton Android remplace les autres en haut, sa carte passe en premier.
-  const onAndroid = /Android/i.test(navigator.userAgent);
-  if (onAndroid) {
-    document.querySelectorAll("a.store").forEach((a) => (a.hidden = true));
-    const ac = document.querySelector("[data-android-card]");
-    const first = document.querySelector(".platforms .platform");
-    if (ac && first && first !== ac) first.before(ac);
-    document.querySelectorAll("[data-android]").forEach((a) => {
-      a.hidden = false;
-      const box = a.parentElement;
-      box.querySelectorAll("[data-win], [data-mac]").forEach((b) => (b.hidden = true));
-      box.prepend(a);
+  // « Télécharger » : demande l'appareil dans une fenêtre (sans script, le lien mène à la page Installer).
+  const dialog = document.getElementById("choose");
+  if (dialog && typeof dialog.showModal === "function") {
+    document.querySelectorAll("[data-choose]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close(); // clic à côté de la fenêtre
     });
   }
 
   // La page des versions reste le lien de secours si GitHub ne répond pas.
   const TXT = {
-    fr: { a: (v) => `Version ${v}, pour Android 7 ou plus.`, m: (v) => `Version ${v}, pour Mac (macOS 11 ou plus) et Windows.`, v: (v) => `Version ${v}, pour Windows 10 et 11.`, s: (v, mo) => `(version ${v}, ${mo} Mo)` },
-    en: { a: (v) => `Version ${v}, for Android 7 or later.`, m: (v) => `Version ${v}, for Mac (macOS 11 or later) and Windows.`, v: (v) => `Version ${v}, for Windows 10 and 11.`, s: (v, mo) => `(version ${v}, ${mo} MB)` },
-    es: { a: (v) => `Versión ${v}, para Android 7 o posterior.`, m: (v) => `Versión ${v}, para Mac (macOS 11 o posterior) y Windows.`, v: (v) => `Versión ${v}, para Windows 10 y 11.`, s: (v, mo) => `(versión ${v}, ${mo} MB)` },
+    fr: { v: (v) => `Version ${v}, pour Windows, Mac et Android.`, s: (v, mo) => `(version ${v}, ${mo} Mo)` },
+    en: { v: (v) => `Version ${v}, for Windows, Mac and Android.`, s: (v, mo) => `(version ${v}, ${mo} MB)` },
+    es: { v: (v) => `Versión ${v}, para Windows, Mac y Android.`, s: (v, mo) => `(versión ${v}, ${mo} MB)` },
   }[lang];
   fetch("https://api.github.com/repos/shizeh/trame-versions/releases/latest")
     .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -90,7 +85,7 @@
       const version = rel.tag_name.replace(/^v/, "");
       const mo = Math.round(exe.size / 1e6);
       document.querySelectorAll("[data-download]").forEach((a) => (a.href = exe.browser_download_url));
-      document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = onAndroid ? TXT.a(version) : onMac ? TXT.m(version) : TXT.v(version)));
+      document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = TXT.v(version)));
       document.querySelectorAll("[data-size]").forEach((el) => (el.textContent = TXT.s(version, mo)));
     })
     .catch(() => {});

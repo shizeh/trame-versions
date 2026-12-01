@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Trame on Windows — Trame</title>
+<title>Download Trame for Windows — Trame</title>
 <meta name="description" content="Two minutes, just once. After that, Trame updates itself.">
-<meta property="og:title" content="Install Trame on Windows — Trame">
+<meta property="og:title" content="Download Trame for Windows — Trame">
 <meta property="og:description" content="Two minutes, just once. After that, Trame updates itself.">
 <meta name="author" content="Baptiste Shizeh">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Install Trame on Windows — Trame">
+<meta name="twitter:title" content="Download Trame for Windows — Trame">
 <meta name="twitter:description" content="Two minutes, just once. After that, Trame updates itself.">
 <meta name="twitter:image" content="https://trame.shizeh.com/img/og.jpg">
 <meta property="og:locale" content="en_US">
@@ -43,14 +43,15 @@
     <a href="/en/#parcours">Discover</a>
     <a href="/en/#faq">FAQ</a>
     <a href="/en/whats-new/">What’s new</a>
+    <a href="/en/install/">Install</a>
     <span class="langs" role="group" aria-label="Language"><a href="/windows/" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/windows/" hreflang="en" lang="en" data-setlang="en" aria-current="true">EN</a><a href="/es/windows/" hreflang="es" lang="es" data-setlang="es">ES</a></span>
-    <a class="top-cta" href="/en/#installer">Download</a>
+    <a class="top-cta" href="/en/install/" data-choose>Download</a>
   </nav>
 </header>
 
 <main class="news mac-guide">
 <section class="news-head">
-  <h1>Install Trame on Windows</h1>
+  <h1>Download Trame for Windows</h1>
   <p class="lede">Two minutes, just once. After that, Trame updates itself.</p>
   <p class="news-all"><a class="btn" href="https://github.com/shizeh/trame-versions/releases/latest" data-download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-8 15a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg> Download for Windows</a></p>
 </section>
@@ -71,7 +72,7 @@
 </ol>
 </section>
 <section class="news-list">
-  <div class="release store-box"><p><strong>On Windows, prefer the Microsoft Store?</strong> Trame is there too, with no warning at install. The Store gets the major versions; the direct download gets every new feature as soon as it’s out.</p><a class="store" href="https://get.microsoft.com/installer/download/9n85tsx3h531?referrer=appbadge" aria-label="Get Trame from the Microsoft Store"><img src="https://get.microsoft.com/images/en-us%20dark.svg" onerror="this.onerror=null;this.src='https://get.microsoft.com/images/en-us%20dark.svg'" width="168" height="62" alt="" loading="lazy"></a></div>
+  <div class="release"><h2>Prefer the Microsoft Store?</h2><p>Trame is there too, with no warning message during installation. <a href="/en/windows/store/">See the Microsoft Store guide</a></p></div>
   <div class="release"><h2>Why this warning?</h2><p>Windows shows this message for apps from small independent publishers who don’t pay for a certificate. Trame is free and safe: it collects no data, and your books stay on your computer.</p></div>
 </section>
 </main>
@@ -91,6 +92,29 @@
     <a href="https://github.com/shizeh/trame-versions/blob/main/CONFIDENTIALITE.md">Privacy</a>
   </nav>
 </footer>
+
+
+<dialog class="choose" id="choose" aria-labelledby="choose-h">
+  <div class="choose-box">
+    <div class="choose-top">
+      <div><h2 id="choose-h">Which device?</h2><p>Each choice leads to a step-by-step guide. Free, no account.</p></div>
+      <button type="button" class="choose-close" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="choose-list">
+  <div class="os" data-os="win">
+    <div class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><div><h3>Windows <span class="os-yours">Your device</span></h3><p>Windows 10 and 11</p></div></div>
+    <a class="opt" href="/en/windows/store/"><span class="opt-text"><strong>Microsoft Store <span class="tag">Recommended</span></strong><small>The simplest, with no warning message. You get the major versions.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+    <a class="opt" href="/en/windows/"><span class="opt-text"><strong>Direct download</strong><small>Every new feature as soon as it’s out. Windows shows a warning the first time.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+  </div>
+  <a class="os os-link" data-os="mac" href="/en/mac/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><span><span class="os-name">Mac <span class="os-yours">Your device</span></span><small>macOS 11 or later, Apple Silicon and Intel</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="os os-link" data-os="android" href="/en/android/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 18h3"/></svg><span><span class="os-name">Android <span class="os-yours">Your device</span></span><small>Android 7 or later. For writing and rereading wherever you are.</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+</div>
+  </div>
+</dialog>
 
 <script src="/main.js" defer></script>
 </body>

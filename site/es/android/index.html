@@ -43,8 +43,9 @@
     <a href="/es/#parcours">Descubrir</a>
     <a href="/es/#faq">Preguntas</a>
     <a href="/es/novedades/">Novedades</a>
+    <a href="/es/instalar/">Instalar</a>
     <span class="langs" role="group" aria-label="Idioma"><a href="/android/" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/android/" hreflang="en" lang="en" data-setlang="en">EN</a><a href="/es/android/" hreflang="es" lang="es" data-setlang="es" aria-current="true">ES</a></span>
-    <a class="top-cta" href="/es/#installer">Descargar</a>
+    <a class="top-cta" href="/es/instalar/" data-choose>Descargar</a>
   </nav>
 </header>
 
@@ -96,6 +97,29 @@
     <a href="https://github.com/shizeh/trame-versions/blob/main/CONFIDENTIALITE.md">Privacidad</a>
   </nav>
 </footer>
+
+
+<dialog class="choose" id="choose" aria-labelledby="choose-h">
+  <div class="choose-box">
+    <div class="choose-top">
+      <div><h2 id="choose-h">¿En qué dispositivo?</h2><p>Cada opción lleva a una guía paso a paso. Gratis, sin cuenta.</p></div>
+      <button type="button" class="choose-close" data-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="choose-list">
+  <div class="os" data-os="win">
+    <div class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><div><h3>Windows <span class="os-yours">Su dispositivo</span></h3><p>Windows 10 y 11</p></div></div>
+    <a class="opt" href="/es/windows/store/"><span class="opt-text"><strong>Microsoft Store <span class="tag">Recomendado</span></strong><small>Lo más sencillo, sin mensaje de advertencia. Recibe las versiones principales.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+    <a class="opt" href="/es/windows/"><span class="opt-text"><strong>Descarga directa</strong><small>Cada novedad en cuanto sale. Windows muestra una advertencia la primera vez.</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg></a>
+  </div>
+  <a class="os os-link" data-os="mac" href="/es/mac/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V16h-15V6.5ZM2.5 16h19l-1 2.5h-17l-1-2.5Z"/></svg><span><span class="os-name">Mac <span class="os-yours">Su dispositivo</span></span><small>macOS 11 o posterior, Apple Silicon e Intel</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <a class="os os-link" data-os="android" href="/es/android/">
+    <span class="os-head"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M10.5 18h3"/></svg><span><span class="os-name">Android <span class="os-yours">Su dispositivo</span></span><small>Android 7 o posterior. Para escribir y releer donde esté.</small></span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+  </a>
+</div>
+  </div>
+</dialog>
 
 <script src="/main.js" defer></script>
 </body>
