@@ -455,3 +455,4 @@ main.news > section + section { margin-top: clamp(40px, 6vw, 64px); }
 }
 @keyframes choose-up { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .choose[open] { animation: none; } .chev { transition: none; } }
+@media (max-width: 600px) { .mac-step img.phone-shot { aspect-ratio: 1 / 1.05; object-fit: cover; } }

@@ -11,6 +11,7 @@ Pour rafraîchir les nouveautés depuis l'application :
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -442,8 +443,9 @@ def android(lang):
   <li class="release mac-step">
     <h2>{h}</h2>
     <p>{p}</p>
+    <img class="phone-shot" src="/img/android-{i}{'' if lang == 'fr' else '-' + lang}.webp" width="720" height="460" alt="{attr(re.sub('<[^>]+>', '', h))}" loading="lazy">
   </li>"""
-        for h, p in t["android_steps"]
+        for i, (h, p) in enumerate(t["android_steps"], 1)
     )
     body = f"""
 <main class="news mac-guide">
