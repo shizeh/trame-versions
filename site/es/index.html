@@ -31,8 +31,28 @@
 <link rel="preload" href="/fonts/SchibstedGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://trame.shizeh.com/#app", "name": "Trame", "alternateName": ["Trame app", "Trame Shizeh"], "description": "Trame, programa gratuito para escribir libros en Windows y Mac: escribe tu novela en páginas reales y obtén el PDF para la imprenta (KDP, BoD), la portada y el EPUB.", "url": "https://trame.shizeh.com/es/", "applicationCategory": "DesignApplication", "applicationSubCategory": "Escritura y maquetación de libros", "operatingSystem": "Windows 10, Windows 11, macOS 11+", "inLanguage": ["fr", "en", "es", "de", "pt", "it", "nl", "pl", "sv"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "downloadUrl": "https://github.com/shizeh/trame-versions/releases/latest", "installUrl": "https://apps.microsoft.com/detail/9n85tsx3h531", "screenshot": "https://trame.shizeh.com/img/og.jpg", "image": "https://trame.shizeh.com/logo.svg", "author": {"@id": "https://trame.shizeh.com/#auteur"}, "publisher": {"@id": "https://trame.shizeh.com/#auteur"}, "softwareVersion": "2.12.0"}, {"@type": "WebSite", "@id": "https://trame.shizeh.com/#site", "name": "Trame", "alternateName": "Trame app", "url": "https://trame.shizeh.com/", "inLanguage": "es", "publisher": {"@id": "https://trame.shizeh.com/#auteur"}}, {"@type": "Person", "@id": "https://trame.shizeh.com/#auteur", "name": "Baptiste Shizeh", "alternateName": "Shizeh", "url": "https://shizeh.com", "sameAs": ["https://shizeh.com", "https://www.instagram.com/baptisteshizeh/", "https://github.com/shizeh"]}]}</script>
+<script>/* Compte à rebours de la sortie : le site s'ouvre tout seul à l'heure dite (?apercu pour passer). */
+window.TRAME_OPEN=Date.parse("2026-12-03T23:00:00Z");if(Date.now()<TRAME_OPEN&&!/apercu/.test(location.search))document.documentElement.classList.add("gated");</script>
+<style>#gate{display:none}html.gated body>*:not(#gate){display:none!important}html.gated #gate{display:flex}</style>
 </head>
 <body data-lang="es">
+<div id="gate" role="timer" aria-live="off">
+  <div class="gbrand"><img src="/logo.svg" alt="" width="44" height="44"><span>trame</span></div>
+  <p class="gkick">Viernes 4 de diciembre</p>
+  <h1 class="gh">Trame sale <em>a medianoche.</em></h1><p class="gtz">(hora de París)</p>
+  <div class="gcount"><div class="gc"><span class="gn" data-g="h">00</span><span class="gu">horas</span></div><div class="gc"><span class="gn" data-g="m">00</span><span class="gu">minutos</span></div><div class="gc"><span class="gn" data-g="s">00</span><span class="gu">segundos</span></div></div>
+  <p class="gp">La aplicación gratuita para escribir, maquetar y publicar su libro.</p>
+  <div class="gchips"><span>Windows</span><span>Mac</span><span>Android</span><span>Linux</span></div>
+  <p class="gdone" hidden>¡Ya está aquí!</p>
+  <p class="gfoot">trame.shizeh.com · Baptiste Shizeh</p>
+</div>
+<script>(function(){var h=document.documentElement;if(!h.classList.contains("gated"))return;
+var pad=function(n){return(n<10?"0":"")+n},el={};"hms".split("").forEach(function(k){el[k]=document.querySelector('[data-g="'+k+'"]')});
+function tick(){var d=Math.max(0,TRAME_OPEN-Date.now()),s=Math.floor(d/1000);
+el.h.textContent=pad(Math.floor(s/3600));el.m.textContent=pad(Math.floor(s%3600/60));el.s.textContent=pad(s%60);
+if(d<=0){clearInterval(t);var g=document.getElementById("gate");g.querySelector(".gdone").hidden=false;g.classList.add("open");
+setTimeout(function(){h.classList.remove("gated");g.remove();window.scrollTo(0,0)},1600)}}
+var t=setInterval(tick,250);tick()})();</script>
 
 <header class="top">
   <a class="brand" href="/es/" aria-label="Trame, inicio">

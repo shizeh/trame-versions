@@ -109,6 +109,39 @@ def jsonld(lang):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+GATE = {
+    "fr": dict(kick="Vendredi 4 décembre", h="Trame sort <em>à minuit.</em>", tz="", p="Le logiciel gratuit pour écrire, mettre en page et publier votre livre.",
+               u=["heures", "minutes", "secondes"], done="C’est parti."),
+    "en": dict(kick="Friday, December 4", h="Trame launches <em>at midnight.</em>", tz="Paris time", p="The free app to write, typeset and publish your book.",
+               u=["hours", "minutes", "seconds"], done="Here we go."),
+    "es": dict(kick="Viernes 4 de diciembre", h="Trame sale <em>a medianoche.</em>", tz="hora de París", p="La aplicación gratuita para escribir, maquetar y publicar su libro.",
+               u=["horas", "minutos", "segundos"], done="¡Ya está aquí!"),
+}
+
+
+def gate(lang):
+    g = GATE[lang]
+    cells = "".join(f'<div class="gc"><span class="gn" data-g="{k}">00</span><span class="gu">{u}</span></div>' for k, u in zip("hms", g["u"]))
+    tz = f'<p class="gtz">({g["tz"]})</p>' if g["tz"] else ""
+    return f"""<div id="gate" role="timer" aria-live="off">
+  <div class="gbrand"><img src="/logo.svg" alt="" width="44" height="44"><span>trame</span></div>
+  <p class="gkick">{g['kick']}</p>
+  <h1 class="gh">{g['h']}</h1>{tz}
+  <div class="gcount">{cells}</div>
+  <p class="gp">{g['p']}</p>
+  <div class="gchips"><span>Windows</span><span>Mac</span><span>Android</span><span>Linux</span></div>
+  <p class="gdone" hidden>{g['done']}</p>
+  <p class="gfoot">trame.shizeh.com · Baptiste Shizeh</p>
+</div>
+<script>(function(){{var h=document.documentElement;if(!h.classList.contains("gated"))return;
+var pad=function(n){{return(n<10?"0":"")+n}},el={{}};"hms".split("").forEach(function(k){{el[k]=document.querySelector('[data-g="'+k+'"]')}});
+function tick(){{var d=Math.max(0,TRAME_OPEN-Date.now()),s=Math.floor(d/1000);
+el.h.textContent=pad(Math.floor(s/3600));el.m.textContent=pad(Math.floor(s%3600/60));el.s.textContent=pad(s%60);
+if(d<=0){{clearInterval(t);var g=document.getElementById("gate");g.querySelector(".gdone").hidden=false;g.classList.add("open");
+setTimeout(function(){{h.classList.remove("gated");g.remove();window.scrollTo(0,0)}},1600)}}}}
+var t=setInterval(tick,250);tick()}})();</script>"""
+
+
 def head(lang, page, title, description):
     L = LANGS[lang]
     alts = "\n".join(
@@ -144,8 +177,12 @@ def head(lang, page, title, description):
 <link rel="preload" href="/fonts/SchibstedGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 {jsonld(lang) if page == "home" else ""}
+<script>/* Compte à rebours de la sortie : le site s'ouvre tout seul à l'heure dite (?apercu pour passer). */
+window.TRAME_OPEN=Date.parse("2026-12-03T23:00:00Z");if(Date.now()<TRAME_OPEN&&!/apercu/.test(location.search))document.documentElement.classList.add("gated");</script>
+<style>#gate{{display:none}}html.gated body>*:not(#gate){{display:none!important}}html.gated #gate{{display:flex}}</style>
 </head>
 <body data-lang="{lang}">
+{gate(lang)}
 """
 
 

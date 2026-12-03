@@ -461,3 +461,26 @@ main.news > section + section { margin-top: clamp(40px, 6vw, 64px); }
 .linux-dl span { color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 600px) { .linux-dl { grid-template-columns: 1fr; gap: 6px; } .linux-dl span { margin-bottom: 12px; } }
 .mac-guide code { padding: 2px 6px; border-radius: 6px; background: var(--ground-deep); font-size: 0.9em; }
+
+/* ── Compte à rebours avant la sortie (#gate, retiré tout seul à l'heure dite) */
+#gate { position: fixed; inset: 0; z-index: 1000; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 40px 24px; background: #f5f4f2; color: #17161a; font-family: var(--sans); }
+#gate .gbrand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; margin-bottom: 44px; }
+#gate .gbrand img { border-radius: 11px; }
+#gate .gkick { color: var(--prune); font-weight: 600; letter-spacing: 0.02em; font-size: clamp(16px, 2vw, 20px); }
+#gate .gh { margin-top: 14px; font-family: var(--sans); font-weight: 600; font-size: clamp(44px, 8vw, 104px); letter-spacing: -0.045em; line-height: 1.02; }
+#gate .gh em { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; color: var(--prune); }
+#gate .gtz { margin-top: 8px; color: var(--muted); }
+#gate .gcount { display: flex; gap: clamp(10px, 2.4vw, 28px); margin-top: clamp(34px, 5vw, 56px); }
+#gate .gc { display: flex; flex-direction: column; align-items: center; min-width: clamp(84px, 15vw, 170px); padding: clamp(14px, 2vw, 22px) 8px clamp(10px, 1.6vw, 16px);
+  border-radius: 22px; background: #fff; box-shadow: 0 24px 60px -28px rgb(60 25 45 / 0.35); }
+#gate .gn { font-weight: 600; font-size: clamp(48px, 9vw, 112px); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+#gate .gu { margin-top: 8px; color: var(--muted); font-size: clamp(13px, 1.4vw, 16px); }
+#gate .gp { margin-top: clamp(30px, 4vw, 44px); max-width: 34rem; color: #4d4852; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.45; }
+#gate .gchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+#gate .gchips span { padding: 8px 16px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--prune); color: var(--prune); font-weight: 600; font-size: 15px; }
+#gate .gdone { margin-top: 26px; font-family: var(--serif); font-style: italic; font-size: clamp(28px, 4vw, 44px); color: var(--prune); }
+#gate .gfoot { position: absolute; bottom: 22px; left: 0; right: 0; color: var(--muted); font-size: 14px; }
+#gate.open { animation: gate-out 0.6s 1s ease forwards; }
+@keyframes gate-out { to { opacity: 0; transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { #gate.open { animation: none; } }

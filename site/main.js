@@ -12,7 +12,7 @@
     try { saved = localStorage.getItem("trame.site.lang"); } catch {}
     const nav = (navigator.languages || [navigator.language || "fr"]).map((l) => l.slice(0, 2).toLowerCase());
     const wanted = saved || nav.find((l) => l in HOME) || "en";
-    if (wanted !== "fr" && HOME[wanted]) { location.replace(HOME[wanted] + location.hash); return; }
+    if (wanted !== "fr" && HOME[wanted]) { location.replace(HOME[wanted] + location.search + location.hash); return; }
   }
 
   const tabs = [...document.querySelectorAll('.modes [role="tab"]')];

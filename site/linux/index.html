@@ -31,8 +31,28 @@
 <link rel="preload" href="/fonts/SchibstedGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 
+<script>/* Compte à rebours de la sortie : le site s'ouvre tout seul à l'heure dite (?apercu pour passer). */
+window.TRAME_OPEN=Date.parse("2026-12-03T23:00:00Z");if(Date.now()<TRAME_OPEN&&!/apercu/.test(location.search))document.documentElement.classList.add("gated");</script>
+<style>#gate{display:none}html.gated body>*:not(#gate){display:none!important}html.gated #gate{display:flex}</style>
 </head>
 <body data-lang="fr">
+<div id="gate" role="timer" aria-live="off">
+  <div class="gbrand"><img src="/logo.svg" alt="" width="44" height="44"><span>trame</span></div>
+  <p class="gkick">Vendredi 4 décembre</p>
+  <h1 class="gh">Trame sort <em>à minuit.</em></h1>
+  <div class="gcount"><div class="gc"><span class="gn" data-g="h">00</span><span class="gu">heures</span></div><div class="gc"><span class="gn" data-g="m">00</span><span class="gu">minutes</span></div><div class="gc"><span class="gn" data-g="s">00</span><span class="gu">secondes</span></div></div>
+  <p class="gp">Le logiciel gratuit pour écrire, mettre en page et publier votre livre.</p>
+  <div class="gchips"><span>Windows</span><span>Mac</span><span>Android</span><span>Linux</span></div>
+  <p class="gdone" hidden>C’est parti.</p>
+  <p class="gfoot">trame.shizeh.com · Baptiste Shizeh</p>
+</div>
+<script>(function(){var h=document.documentElement;if(!h.classList.contains("gated"))return;
+var pad=function(n){return(n<10?"0":"")+n},el={};"hms".split("").forEach(function(k){el[k]=document.querySelector('[data-g="'+k+'"]')});
+function tick(){var d=Math.max(0,TRAME_OPEN-Date.now()),s=Math.floor(d/1000);
+el.h.textContent=pad(Math.floor(s/3600));el.m.textContent=pad(Math.floor(s%3600/60));el.s.textContent=pad(s%60);
+if(d<=0){clearInterval(t);var g=document.getElementById("gate");g.querySelector(".gdone").hidden=false;g.classList.add("open");
+setTimeout(function(){h.classList.remove("gated");g.remove();window.scrollTo(0,0)},1600)}}
+var t=setInterval(tick,250);tick()})();</script>
 
 <header class="top">
   <a class="brand" href="/" aria-label="Trame, accueil">
