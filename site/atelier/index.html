@@ -64,11 +64,16 @@ function idb() {
 }
 async function stored() {
   const db = await idb();
-  return new Promise((res) => { const r = db.transaction("k").objectStore("k").get("key"); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
+  const raw = await new Promise((res) => { const r = db.transaction("k").objectStore("k").get("raw"); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
+  return raw ? crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]) : null;
 }
-async function store(key) {
+async function store(raw) {
   const db = await idb();
-  await new Promise((res, rej) => { const tx = db.transaction("k", "readwrite"); tx.objectStore("k").put(key, "key"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+  await new Promise((res, rej) => { const tx = db.transaction("k", "readwrite"); tx.objectStore("k").put(raw, "raw"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+}
+async function forget() {
+  const db = await idb();
+  await new Promise((res) => { const tx = db.transaction("k", "readwrite"); tx.objectStore("k").delete("raw"); tx.oncomplete = res; tx.onerror = res; });
 }
 async function check(key, m) {
   const buf = b64(m.check);
@@ -83,6 +88,14 @@ async function enter() {
   if (!("serviceWorker" in navigator) || !crypto.subtle) {
     $("msg").textContent = "Ce navigateur est trop ancien pour la version web. Essayez avec Safari, Chrome ou Firefox à jour.";
     $("go").disabled = true;
+    return;
+  }
+  // Retour de l'appli avec un problème : on l'affiche au lieu de boucler.
+  const err = new URLSearchParams(location.search).get("e");
+  if (err) {
+    await forget().catch(() => undefined);
+    $("msg").textContent = { old: "Ce navigateur est trop ancien. Mettez à jour iOS (16.4 ou plus récent) ou votre navigateur.", map: "La version web a été mise à jour : entrez à nouveau le mot de passe.", nokey: "Votre navigateur n’a pas gardé l’accès. Entrez à nouveau le mot de passe." }[err] || "Entrez à nouveau le mot de passe.";
+    history.replaceState(null, "", "/atelier/");
     return;
   }
   const key = await stored().catch(() => null);
@@ -100,10 +113,12 @@ $("f").addEventListener("submit", async (e) => {
   $("msg").textContent = "Vérification…";
   try {
     const m = await (await fetch("/atelier/manifest.json", { cache: "no-store" })).json();
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.trim()), "PBKDF2", false, ["deriveKey"]);
-    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(m.salt), iterations: m.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.trim().normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+    const raw = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64(m.salt), iterations: m.iter, hash: "SHA-256" }, base, 256);
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
     try { await check(key, m); } catch { throw new Error("bad"); }
-    await store(key);
+    await store(raw);
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage("forget");
     $("msg").textContent = "Ouverture de Trame…";
     await enter();
   } catch (err) {

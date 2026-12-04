@@ -13,17 +13,25 @@ function idb() {
     r.onerror = () => reject(r.error);
   });
 }
+// La clé est rangée en octets bruts : Safari ne relit pas toujours un CryptoKey
+// enregistré par la page depuis le service worker.
+let memo = null;
 async function getKey() {
+  if (memo) return memo;
   const db = await idb();
-  return new Promise((resolve) => {
-    const r = db.transaction("k").objectStore("k").get("key");
+  const raw = await new Promise((resolve) => {
+    const r = db.transaction("k").objectStore("k").get("raw");
     r.onsuccess = () => resolve(r.result || null);
     r.onerror = () => resolve(null);
   });
+  if (!raw) return null;
+  memo = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  return memo;
 }
 async function dropKey() {
+  memo = null;
   const db = await idb();
-  db.transaction("k", "readwrite").objectStore("k").delete("key");
+  db.transaction("k", "readwrite").objectStore("k").delete("raw");
 }
 
 async function decrypt(key, buf) {
@@ -54,15 +62,21 @@ async function serve(req) {
   const url = new URL(req.url);
   let rel = decodeURIComponent(url.pathname.slice(APP.length));
   if (!rel || rel.endsWith("/") || !rel.includes(".")) rel = "index.html";
-  const key = await getKey();
-  if (!key) return Response.redirect("/atelier/", 302);
+  if (typeof DecompressionStream === "undefined") return Response.redirect("/atelier/?e=old", 302);
+  let key;
+  try {
+    key = await getKey();
+  } catch {
+    key = null;
+  }
+  if (!key) return Response.redirect("/atelier/?e=nokey", 302);
   let m;
   try {
     m = await getMap(key, req.mode === "navigate");
   } catch {
     // Mot de passe changé : on redemande.
     await dropKey();
-    return Response.redirect("/atelier/", 302);
+    return Response.redirect("/atelier/?e=map", 302);
   }
   const name = m[rel];
   if (!name) return new Response("Introuvable", { status: 404 });
@@ -77,6 +91,9 @@ async function serve(req) {
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("message", (e) => {
+  if (e.data === "forget") memo = null;
+});
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin === location.origin && url.pathname.startsWith(APP)) e.respondWith(serve(e.request));
