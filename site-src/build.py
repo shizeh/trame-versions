@@ -262,6 +262,7 @@ def footer(lang, t):
     <a href="{L['news']}">{t['nav_news']}</a>
     <a href="{RELEASES}">{t['foot_releases']}</a>
     <a href="{PRIVACY}">{t['foot_privacy']}</a>
+    <a class="foot-beta" href="/atelier/" rel="nofollow">{t['foot_beta']}</a>
   </nav>
 </footer>
 
@@ -604,7 +605,7 @@ def sitemap():
 
 
 (SITE / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
-(SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
+(SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /atelier/\n\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
 print("→ site/sitemap.xml, site/robots.txt")
 
 for lang, L in LANGS.items():

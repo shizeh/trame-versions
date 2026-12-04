@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /atelier/
 
 Sitemap: https://trame.shizeh.com/sitemap.xml

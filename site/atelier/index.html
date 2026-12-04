@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7a2e5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trame">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/atelier/app.webmanifest">
+<link rel="apple-touch-icon" href="/atelier/icon-180.png">
+<link rel="icon" href="/atelier/icon-192.png">
+<title>Trame — accès bêta</title>
+<style>
+@font-face { font-family: "EB Garamond"; src: url("/fonts/EBGaramond-Italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/SchibstedGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/SchibstedGrotesk-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: #6a2650; color: #fbf4f8; font-family: "Schibsted Grotesk", system-ui, sans-serif; display: grid; place-items: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+main { width: 100%; max-width: 400px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 26px; letter-spacing: -.03em; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 2.5px rgba(255,255,255,.9); }
+h1 { margin-top: 44px; font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -.045em; }
+h1 em { display: block; font-family: "EB Garamond", Georgia, serif; font-weight: 400; font-size: 1.12em; letter-spacing: -.01em; color: #f2c4db; }
+p { margin-top: 16px; font-size: 17px; line-height: 1.45; color: rgba(251,244,248,.82); }
+form { margin-top: 28px; display: grid; gap: 12px; }
+input { width: 100%; font: inherit; font-size: 18px; padding: 15px 18px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; outline: none; }
+input:focus { border-color: #f2c4db; background: rgba(255,255,255,.12); }
+input::placeholder { color: rgba(251,244,248,.5); }
+button { font: inherit; font-weight: 600; font-size: 18px; padding: 15px 18px; border-radius: 999px; border: 0; background: #fbf4f8; color: #7a2e5c; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+#msg { min-height: 1.4em; font-size: 15px; color: #ffd3e6; }
+.back { display: inline-block; margin-top: 28px; color: rgba(251,244,248,.65); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/atelier/icon-192.png" alt="">trame</div>
+  <h1>La version web <em>en avant-première.</em></h1>
+  <p>Cet accès est réservé à quelques testeurs. Entrez le mot de passe que Baptiste vous a donné.</p>
+  <form id="f">
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" required>
+    <button id="go" type="submit">Ouvrir Trame</button>
+    <div id="msg" role="status"></div>
+  </form>
+  <a class="back" href="/">← Retour au site</a>
+</main>
+<script>
+// Le mot de passe ne quitte jamais l'appareil : il sert à fabriquer la clé qui déchiffre
+// l'appli (PBKDF2 → AES-GCM). La clé reste dans ce navigateur, pas le mot de passe.
+const DB = "trame-atelier";
+const $ = (id) => document.getElementById(id);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+function idb() {
+  return new Promise((resolve, reject) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("k");
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function stored() {
+  const db = await idb();
+  return new Promise((res) => { const r = db.transaction("k").objectStore("k").get("key"); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); });
+}
+async function store(key) {
+  const db = await idb();
+  await new Promise((res, rej) => { const tx = db.transaction("k", "readwrite"); tx.objectStore("k").put(key, "key"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+}
+async function check(key, m) {
+  const buf = b64(m.check);
+  await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
+}
+async function enter() {
+  await navigator.serviceWorker.register("/atelier/sw.js", { scope: "/atelier/" });
+  await navigator.serviceWorker.ready;
+  location.replace("/atelier/app/");
+}
+(async () => {
+  if (!("serviceWorker" in navigator) || !crypto.subtle) {
+    $("msg").textContent = "Ce navigateur est trop ancien pour la version web. Essayez avec Safari, Chrome ou Firefox à jour.";
+    $("go").disabled = true;
+    return;
+  }
+  const key = await stored().catch(() => null);
+  if (key) {
+    try {
+      const m = await (await fetch("/atelier/manifest.json", { cache: "no-store" })).json();
+      await check(key, m);
+      return enter();
+    } catch {}
+  }
+})();
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("go").disabled = true;
+  $("msg").textContent = "Vérification…";
+  try {
+    const m = await (await fetch("/atelier/manifest.json", { cache: "no-store" })).json();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode($("pw").value.trim()), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(m.salt), iterations: m.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    try { await check(key, m); } catch { throw new Error("bad"); }
+    await store(key);
+    $("msg").textContent = "Ouverture de Trame…";
+    await enter();
+  } catch (err) {
+    $("msg").textContent = err.message === "bad" ? "Mot de passe incorrect." : "Impossible d’ouvrir la version web : " + err.message;
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

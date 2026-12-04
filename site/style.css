@@ -219,6 +219,7 @@ main > .prive {
 .foot nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .foot a { color: var(--muted); }
 .foot a:hover { color: var(--prune); }
+.foot a.foot-beta { opacity: .55; font-size: .92em; }
 
 /* Exporter : les trois fichiers obtenus */
 .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin: 0; }
