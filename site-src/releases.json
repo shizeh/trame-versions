@@ -1,5 +1,32 @@
 [
  {
+  "version": "2.13.0",
+  "fr": {
+   "title": "Césure et couleurs du carnet",
+   "items": [
+    "Mettre en page : réglez la césure. Coupez les mots selon la langue, le moins possible ou jamais, et protégez les mots courts.",
+    "Les noms de vos personnages et de vos lieux ne sont plus jamais coupés en fin de ligne. Ajoutez d’autres mots à protéger (Bordeaux, Mérignac…).",
+    "Carnet : « + » à côté des couleurs d’une fiche ouvre un nuancier complet, et vous pouvez choisir n’importe quelle couleur."
+   ]
+  },
+  "en": {
+   "title": "Hyphenation and notebook colors",
+   "items": [
+    "Layout: set hyphenation. Split words by the language, as little as possible or never, and protect short words.",
+    "Your characters’ and places’ names are never split at the end of a line anymore. Add other words to protect (Bordeaux, Mérignac…).",
+    "Notebook: “+” next to a card’s colors opens a full palette, and you can pick any color."
+   ]
+  },
+  "es": {
+   "title": "Separación silábica y colores del cuaderno",
+   "items": [
+    "Maquetar: ajusta la separación silábica. Corta las palabras según el idioma, lo menos posible o nunca, y protege las palabras cortas.",
+    "Los nombres de tus personajes y lugares ya no se cortan nunca al final de la línea. Añade otras palabras que proteger (Bordeaux, Mérignac…).",
+    "Cuaderno: «+» junto a los colores de una ficha abre una paleta completa, y puedes elegir cualquier color."
+   ]
+  }
+ },
+ {
   "version": "2.12.0",
   "fr": {
    "title": "Ouverture plus fluide",
